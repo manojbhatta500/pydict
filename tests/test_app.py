@@ -154,3 +154,14 @@ def test_every_misconception_can_be_tested_again():
 
 def test_reasoner_infers_valid_key_types():
     assert {t.name for t in its.onto.ValidKeyType.instances()} == {"PyStr", "PyInt"}
+
+
+def test_security_settings_for_deployment():
+    client = start()
+    page = client.get("/")
+    assert "default-src 'none'" in page.headers["content-security-policy"]
+    assert page.headers["x-frame-options"] == "DENY"
+    assert client.get("/docs").status_code == 404  # no public API pages
+    cookie = client.post("/start", data={"count": 3}, follow_redirects=False).headers["set-cookie"].lower()
+    assert "httponly" in cookie and "samesite=lax" in cookie
+    assert client.get("/health").json() == {"status": "ok", "reasoner": True, "questions": 51}

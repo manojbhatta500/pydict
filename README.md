@@ -12,7 +12,7 @@ misconception.
 | `ontology/pydicts.owl` | The OWL 2 ontology (open it in Protégé) |
 | `app.py` | The whole application: domain model, student model (BKT), tutor and web pages |
 | `templates/`, `static/` | 4 HTML pages and one stylesheet |
-| `tests/test_app.py` | 18 automated tests |
+| `tests/test_app.py` | 19 automated tests |
 | `docs/` | The report (`COM7032M_ITS_Report.docx`) and its figures |
 
 ## Run it
@@ -22,16 +22,37 @@ app still runs on the asserted facts).
 
 ```bash
 pip install -r requirements.txt
-uvicorn app:app --reload
+python app.py
 ```
 
-Open http://127.0.0.1:8000 and press **Start practice**.
+Open http://127.0.0.1:8090 and press **Start practice**.
 
 Run the tests:
 
 ```bash
 python -m pytest -q
 ```
+
+## Deploy it
+
+On an Ubuntu or Debian server, from the project folder:
+
+```bash
+sudo apt update && sudo apt install -y python3-venv default-jre-headless
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+export ITS_SECRET_KEY="$(openssl rand -hex 32)"
+nohup .venv/bin/python app.py > app.log 2>&1 &
+sleep 15; curl http://127.0.0.1:8090/health
+```
+
+To use another port, change `PORT` near the top of `app.py` and start the app again.
+
+The last command should show `"reasoner":true`. Allow port 8090 in the server's firewall and in the
+cloud provider's security settings, then open `http://SERVER-IP:8090/`.
+
+With HTTPS, also run `export ITS_HTTPS_ONLY=1` before starting. Do not set it on a plain `http://`
+address, because browsers would then refuse the cookie.
 
 ## How it works
 

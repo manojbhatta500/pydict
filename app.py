@@ -1,6 +1,6 @@
 """PyDicts Tutor: a small ontology-driven tutoring system for Python dictionaries.
 
-Run:  uvicorn app:app --reload   then open http://127.0.0.1:8000
+Run:  python app.py   then open http://127.0.0.1:8090
 
 How it works
   * Domain model  - every concept, exercise, hint and misconception is read from
@@ -14,14 +14,20 @@ How it works
   * Interface     - FastAPI + Jinja2 pages: practice, question, feedback, results.
 """
 import os
+import secrets
 from pathlib import Path
 
+import uvicorn
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from owlready2 import World, sync_reasoner_hermit
 from starlette.middleware.sessions import SessionMiddleware
+
+# ------------------------------------------------------------ server settings
+HOST = "0.0.0.0"  # accept visitors from other computers; "127.0.0.1" = this computer only
+PORT = 8090       # change this number if the port is already in use
 
 BASE = Path(__file__).parent
 ONTOLOGY = Path(os.environ.get("ITS_ONTOLOGY", BASE / "ontology" / "pydicts.owl"))
@@ -147,10 +153,32 @@ def options(e):
 
 
 # ----------------------------------------------------------------- interface
-app = FastAPI(title="PyDicts Tutor")
-app.add_middleware(SessionMiddleware, secret_key=os.environ.get("ITS_SECRET_KEY", "dev-only-change-me"))
+app = FastAPI(title="PyDicts Tutor", docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.environ.get("ITS_SECRET_KEY") or secrets.token_hex(32),  # random if not set
+    https_only=os.environ.get("ITS_HTTPS_ONLY") == "1",  # set to 1 when the site uses HTTPS
+)
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    """Standard browser protections: own content only, no framing, no type guessing."""
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+@app.get("/health")
+def health():
+    """For the hosting server: is the app up, and did the reasoner run?"""
+    return {"status": "ok", "reasoner": REASONER_OK, "questions": len(EXERCISES)}
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -244,3 +272,7 @@ def results(request: Request):
 def reset(request: Request):
     request.session.clear()
     return RedirectResponse("/", status_code=303)
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host=HOST, port=PORT)
