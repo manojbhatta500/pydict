@@ -1,0 +1,21 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f6f7fb;color:#1c2233;line-height:1.5}
+header{background:#3a4fd8;color:#fff;padding:12px 24px}
+header a{color:#fff;font-weight:700;text-decoration:none;margin-right:12px}
+main{max-width:820px;margin:0 auto;padding:20px 24px}
+pre{background:#0f1424;color:#e8ecff;padding:14px;border-radius:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e3e6ee}
+tr.locked{color:#9aa0ad} tr.done td:first-child{color:#1f9d63;font-weight:600}
+.option{display:block;background:#fff;border:1px solid #e3e6ee;border-radius:8px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.btn{display:inline-block;background:#3a4fd8;color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;text-decoration:none;cursor:pointer;margin:8px 0}
+.link{background:none;border:0;color:#6b7385;cursor:pointer;padding:0;font:inherit}
+.why{background:#eef0ff;padding:10px 14px;border-radius:8px}
+.diagnosis,.warn{background:#fff4dd;padding:10px 14px;border-radius:8px}
+.ok{background:#e6f6ee;padding:10px 14px;border-radius:8px}
+details{margin:8px 0}
+td:last-child{white-space:nowrap}
+code{white-space:pre-wrap}
+.option code{display:inline-block;vertical-align:top}
+.start{background:#fff;border:1px solid #e3e6ee;border-radius:8px;padding:14px 18px}
+.start label{display:block;margin:8px 0;font-weight:600}
+.start input,.start select{font:inherit;padding:6px 8px;margin-left:8px}

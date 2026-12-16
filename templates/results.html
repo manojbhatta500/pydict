@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your results</h1>
+<p>You answered <b>{{ right }} of {{ total }}</b> questions correctly.</p>
+<table>
+  <tr><th>Topic</th><th>Correct answers</th><th>Score</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.label }}</td><td>{{ r.right }} of {{ r.total }}</td><td>{{ r.percent }}%</td></tr>
+  {% endfor %}
+</table>
+{% if fixed %}
+<h2>Misconceptions you fixed</h2>
+<ul>{% for m in fixed %}<li><b>{{ label_of(m) }}:</b> {{ m.remediationText }}</li>{% endfor %}</ul>
+{% endif %}
+{% if open %}
+<h2>Still to fix</h2>
+<ul>{% for m in open %}<li><b>{{ label_of(m) }}:</b> {{ m.remediationText }}</li>{% endfor %}</ul>
+{% endif %}
+<h2>What to do next</h2>
+{% for r in revise %}
+<p>Revise <b>{{ r.label }}</b> ({{ r.percent }}%): {{ r.concept.explanationText }}</p>
+{% else %}
+<p class="ok">You made no mistakes, so there is nothing to revise.</p>
+{% endfor %}
+<p><a class="btn" href="/">Practise again</a></p>
+{% endblock %}

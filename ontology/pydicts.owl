@@ -1,0 +1,2696 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.example.org/ontologies/pydicts-its"
+         xmlns="http://www.example.org/ontologies/pydicts-its#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://www.example.org/ontologies/pydicts-its">
+  <rdfs:label xml:lang="en">PyDicts ITS Ontology</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Domain, teaching and misconception knowledge for a tutoring system that teaches Python dictionaries to beginners.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#assesses">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDistractor">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Distractor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasKnownMisconception">
+  <owl:inverseOf rdf:resource="#relatesToConcept"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#relatesToConcept">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasResource">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#LearningResource"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indicatesMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Distractor"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPrerequisiteOf">
+  <owl:inverseOf rdf:resource="#requiresPrerequisite"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">c1 requiresPrerequisite c2: c2 must be mastered before c1. Transitive.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mayRaise">
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="#PythonError"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#operatesOn">
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="#PythonDataType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#probesMisconception">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inferred by a SWRL rule from the exercise's distractors.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesOperation">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Operation"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#codeSnippet">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exampleCode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#explanationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDifficulty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:withRestrictions>
+        <rdf:Description>
+          <rdf:first>
+            <rdf:Description>
+              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+            </rdf:Description>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+      <owl:withRestrictions>
+        <rdf:Description>
+          <rdf:first>
+            <rdf:Description>
+              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:minInclusive>
+            </rdf:Description>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isHashable">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PythonDataType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isMutable">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#PythonDataType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mutatesInPlace">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#optionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Distractor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#remediationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#resourceURL">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningResource"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#returnsNone">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#sequenceOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#signature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Operation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasDistractor"/>
+      <owl:onClass rdf:resource="#Distractor"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#assesses"/>
+      <owl:onClass rdf:resource="#Concept"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#codeSnippet"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#correctAnswer"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An assessment item. Every exercise asks the learner to predict the output of a snippet.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Concept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A learning objective (knowledge component) the tutor teaches.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Distractor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#optionText"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A wrong answer option. Distractors may be linked to the misconception that produces them.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Graded help text attached to a concept.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#relatesToConcept"/>
+      <owl:someValuesFrom rdf:resource="#Concept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#relatesToConcept"/>
+      <owl:allValuesFrom rdf:resource="#Concept"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A faulty mental model that a novice programmer may hold.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningResource">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">External reading material (official Python documentation).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Operation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#operatesOn"/>
+      <owl:someValuesFrom rdf:resource="#PythonDataType"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#mayRaise"/>
+      <owl:allValuesFrom rdf:resource="#PythonError"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Python operation or method on dictionaries.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PythonError">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A built-in exception class an operation may raise.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PythonDataType">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedConcept">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Concept"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#requiresPrerequisite"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Concept"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#requiresPrerequisite"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Concept"/>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#requiresPrerequisite"/>
+                          <owl:someValuesFrom rdf:resource="#Concept"/>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concepts at the end of a prerequisite chain at least three steps long.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#BasicsConcept">
+  <rdfs:subClassOf rdf:resource="#DictConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Creating dictionaries and looking up values.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DictConcept">
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasHint"/>
+      <owl:onClass rdf:resource="#Hint"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#explanationText"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A concept about Python dictionaries.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptWithKnownMisconceptions">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Concept"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasKnownMisconception"/>
+          <owl:someValuesFrom rdf:resource="#Misconception"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DiagnosticExercise">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Exercise"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDistractor"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Distractor"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#indicatesMisconception"/>
+                  <owl:someValuesFrom rdf:resource="#Misconception"/>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercises whose wrong answers can identify a specific misconception.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ErrorProneOperation">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Operation"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#mayRaise"/>
+          <owl:someValuesFrom rdf:resource="#PythonError"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Operation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#InPlaceOperation">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Operation"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#mutatesInPlace"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Operation"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Operations that change the dictionary itself.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A student using the tutor. Learner records are kept in the browser session, not in the ontology, so that personal data stays separate from shared domain knowledge (data minimisation, UK GDPR Art. 5).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MemoryModelConcept">
+  <rdfs:subClassOf rdf:resource="#DictConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How dictionaries work in memory: hashable keys, shared references, nesting.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ModificationConcept">
+  <rdfs:subClassOf rdf:resource="#DictConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Changing a dictionary: adding, updating and removing items.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MutableDataType">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#PythonDataType"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isMutable"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#PythonDataType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PredictOutputExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StateChangingConcept">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Concept"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesOperation"/>
+          <owl:someValuesFrom rdf:resource="#InPlaceOperation"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Concept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Concepts that involve changing a dictionary, where shared references can cause errors.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#TraversalConcept">
+  <rdfs:subClassOf rdf:resource="#DictConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Going through a dictionary: loops and membership tests.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ValidKeyType">
+  <rdfs:subClassOf rdf:resource="#PythonDataType"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#PythonDataType"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#isHashable"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data types whose values can be used as dictionary keys.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#PyDict">
+  <rdf:type rdf:resource="#PythonDataType"/>
+  <rdfs:label xml:lang="en">dict</rdfs:label>
+  <isMutable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isMutable>
+  <isHashable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isHashable>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PyList">
+  <rdf:type rdf:resource="#PythonDataType"/>
+  <rdfs:label xml:lang="en">list</rdfs:label>
+  <isMutable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isMutable>
+  <isHashable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isHashable>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PyStr">
+  <rdf:type rdf:resource="#PythonDataType"/>
+  <rdfs:label xml:lang="en">str</rdfs:label>
+  <isMutable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isMutable>
+  <isHashable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isHashable>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PyInt">
+  <rdf:type rdf:resource="#PythonDataType"/>
+  <rdfs:label xml:lang="en">int</rdfs:label>
+  <isMutable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isMutable>
+  <isHashable rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isHashable>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#KeyError">
+  <rdf:type rdf:resource="#PythonError"/>
+  <rdfs:label xml:lang="en">KeyError</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raised when a key is not in the dictionary.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TypeError">
+  <rdf:type rdf:resource="#PythonError"/>
+  <rdfs:label xml:lang="en">TypeError</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raised when an unhashable object is used as a key.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RuntimeError">
+  <rdf:type rdf:resource="#PythonError"/>
+  <rdfs:label xml:lang="en">RuntimeError</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Raised when a dictionary changes size during a loop.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_len">
+  <rdf:type rdf:resource="#Operation"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">len(d)</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">len(d)</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_lookup">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#KeyError"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d[key]</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key]</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_get">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.get(key, default)</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.get(key, default)</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_assign">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d[key] = value</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key] = value</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_update">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.update(other)</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.update(other)</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_del">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#KeyError"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">del d[key]</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">del d[key]</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_pop">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#KeyError"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.pop(key)</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.pop(key)</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_in">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#TypeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">key in d</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">key in d</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_values">
+  <rdf:type rdf:resource="#Operation"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.values()</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.values()</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_items">
+  <rdf:type rdf:resource="#Operation"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.items()</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.items()</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_for">
+  <rdf:type rdf:resource="#Operation"/>
+  <mayRaise rdf:resource="#RuntimeError"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">for key in d</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for key in d</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#op_copy">
+  <rdf:type rdf:resource="#Operation"/>
+  <operatesOn rdf:resource="#PyDict"/>
+  <rdfs:label xml:lang="en">d.copy()</rdfs:label>
+  <signature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.copy()</signature>
+  <mutatesInPlace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</mutatesInPlace>
+  <returnsNone rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</returnsNone>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LenCountsBoth">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <relatesToConcept rdf:resource="#DictCreating"/>
+  <rdfs:label xml:lang="en">len() counts keys and values</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">len() counts every key and every value separately.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">len() counts pairs. A dictionary with two keys has length 2.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DuplicateKeysKept">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <relatesToConcept rdf:resource="#DictCopying"/>
+  <relatesToConcept rdf:resource="#DictCreating"/>
+  <rdfs:label xml:lang="en">A key can appear twice</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Using the same key again keeps both the old and the new value.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each key appears once. Using it again replaces its value.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FirstValueWins">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictCreating"/>
+  <rdfs:label xml:lang="en">The first value is kept</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">If a key is written twice, Python keeps the first value.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The last value written for a key replaces the earlier one.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictSortsItself">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <relatesToConcept rdf:resource="#DictCreating"/>
+  <rdfs:label xml:lang="en">Dictionaries sort themselves</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python puts the keys into alphabetical or number order.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A dictionary keeps the order in which keys were first added. Use sorted() for sorted keys.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MissingKeyReturnsNone">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictLookup"/>
+  <rdfs:label xml:lang="en">Missing keys return None</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key] gives None, or nothing, when the key is missing.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key] raises KeyError when the key is missing. Only get() returns None.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AccessByPosition">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictLookup"/>
+  <relatesToConcept rdf:resource="#DictKeys"/>
+  <rdfs:label xml:lang="en">Looking up by position</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[0] gives the first item, as it does for a list.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The brackets take a key. A number works only if that number is a key.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SearchesValues">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictMembership"/>
+  <relatesToConcept rdf:resource="#DictLookup"/>
+  <rdfs:label xml:lang="en">Dictionaries search the values</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A dictionary can be searched by value in the same way as by key.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[...] and in use keys only. Use .values() to look through values.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GetRaisesError">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictMembership"/>
+  <relatesToConcept rdf:resource="#DictGet"/>
+  <rdfs:label xml:lang="en">get() raises an error</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get() stops with KeyError when the key is missing, like d[key].</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get() never raises KeyError. It returns None or the default you give.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GetAddsKey">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictMembership"/>
+  <relatesToConcept rdf:resource="#DictGet"/>
+  <rdfs:label xml:lang="en">get() adds the key</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Calling get() with a missing key stores that key in the dictionary.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get() only reads. The dictionary is not changed.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DefaultAlwaysUsed">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictGet"/>
+  <rdfs:label xml:lang="en">The default is always used</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get(key, default) returns the default even if the key exists.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The default is used only when the key is missing.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NewKeyIsError">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <rdfs:label xml:lang="en">New keys cannot be assigned</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A key must already exist before you can give it a value.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assigning to a new key adds it. Only reading a missing key raises an error.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UpdateReplacesAll">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <rdfs:label xml:lang="en">Adding removes the old items</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adding or updating items throws away what was there before.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only the given keys are added or changed. All other pairs stay.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MethodReturnsDict">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictUpdating"/>
+  <rdfs:label xml:lang="en">update() returns the dictionary</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">update() gives back the changed dictionary.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">update() changes the dictionary itself and returns None.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeleteLeavesNone">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictRemoving"/>
+  <rdfs:label xml:lang="en">Deleting leaves an empty place</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">After a removal the key is still there without a value.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The whole pair is removed, so the dictionary becomes shorter.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PopReturnsKey">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictRemoving"/>
+  <rdfs:label xml:lang="en">pop() returns the key</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pop(key) gives back the key that was removed.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pop(key) removes the pair and returns its value.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RemoveMissingIsSafe">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictRemoving"/>
+  <rdfs:label xml:lang="en">Removing a missing key is safe</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Removing a key that does not exist does nothing.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">del and pop() raise KeyError if the key is missing. pop(key, None) is the safe form.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LoopGivesValues">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictCreating"/>
+  <relatesToConcept rdf:resource="#DictLooping"/>
+  <rdfs:label xml:lang="en">Going through a dictionary gives values</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A loop, list() or sorted() over a dictionary uses its values.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">They use the keys. Use .values() to get the values.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LoopGivesPairs">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictLooping"/>
+  <rdfs:label xml:lang="en">Going through a dictionary gives pairs</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A loop, list() or sorted() over a dictionary uses key and value pairs.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">They use only the keys. Use .items() to get pairs.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LoopVariableWritesBack">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictLooping"/>
+  <rdfs:label xml:lang="en">The loop variable changes the dictionary</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Giving the loop variable a new value also changes the dictionary.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The loop variable is a separate name. Use d[key] = ... to change the dictionary.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ResizeWhileLooping">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictLooping"/>
+  <rdfs:label xml:lang="en">Keys can be added or removed in a loop</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is safe to add or remove keys while looping over the dictionary.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python raises RuntimeError. Loop over list(d) if you need to add or remove keys.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AnyTypeAsKey">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictKeys"/>
+  <rdfs:label xml:lang="en">Anything can be a key</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lists and dictionaries can be used as keys.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keys must be hashable. Lists and dictionaries raise TypeError; a tuple can be used instead.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OnlyTextKeys">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictKeys"/>
+  <rdfs:label xml:lang="en">Keys must be text</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only text can be used as a key.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Numbers, and tuples of hashable values, are also valid keys.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TextEqualsNumber">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictKeys"/>
+  <rdfs:label xml:lang="en">1 and '1' are the same key</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A number and the same number written as text are one key.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">They have different types, so they are two different keys.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AssignmentCopies">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictCopying"/>
+  <rdfs:label xml:lang="en">Assignment makes a copy</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b = a creates a second, independent dictionary.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Both names refer to the same dictionary. Use a.copy() to make a new one.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CopyIsDeep">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#DictCopying"/>
+  <rdfs:label xml:lang="en">copy() copies everything inside</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">copy() also copies the dictionaries and lists stored inside.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only the outer dictionary is copied. Inner objects are shared. copy.deepcopy() copies them too.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OuterSeesInner">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#NestedDicts"/>
+  <rdfs:label xml:lang="en">The outer dictionary sees inner keys</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">len() and in also look inside nested dictionaries.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">They look only at the outer keys. Look up the inner dictionary first.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#InnerCreatedAutomatically">
+  <rdf:type rdf:resource="#Misconception"/>
+  <relatesToConcept rdf:resource="#NestedDicts"/>
+  <rdfs:label xml:lang="en">Inner dictionaries appear by themselves</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d['x']['y'] = 1 creates d['x'] if it is missing.</rdfs:comment>
+  <remediationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d['x'] is looked up first and raises KeyError. Create the inner dictionary first.</remediationText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictCreating">
+  <rdf:type rdf:resource="#BasicsConcept"/>
+  <usesOperation rdf:resource="#op_len"/>
+  <hasHint rdf:resource="#hint_DictCreating_2"/>
+  <hasHint rdf:resource="#hint_DictCreating_1"/>
+  <hasResource rdf:resource="#res_DictCreating"/>
+  <rdfs:label xml:lang="en">Creating dictionaries</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A dictionary stores pairs: each key leads to one value, written {key: value}. Keys are unique, so writing the same key twice keeps only the last value. len() counts the pairs, and the pairs stay in the order in which the keys were first added.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ages = {'Ana': 20, 'Ben': 25}
+print(len(ages))  # 2 pairs</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictCreating_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Creating dictionaries hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Count the pairs, not the separate words and numbers.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictCreating_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Creating dictionaries hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each key can appear only once. Which value was written last?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictCreating">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Creating dictionaries</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/tutorial/datastructures.html#dictionaries</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictLookup">
+  <rdf:type rdf:resource="#BasicsConcept"/>
+  <usesOperation rdf:resource="#op_lookup"/>
+  <requiresPrerequisite rdf:resource="#DictCreating"/>
+  <hasHint rdf:resource="#hint_DictLookup_2"/>
+  <hasHint rdf:resource="#hint_DictLookup_1"/>
+  <hasResource rdf:resource="#res_DictLookup"/>
+  <rdfs:label xml:lang="en">Looking up values</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key] gives the value stored under that key. The brackets take a key, never a position or a value. If the key does not exist, Python raises KeyError.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ages = {'Ana': 20}
+print(ages['Ana'])  # 20
+# ages['Zoe'] raises KeyError</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictLookup_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Looking up values hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is inside the square brackets: a key, a value or a position?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictLookup_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Looking up values hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is that exact key in the dictionary? If not, d[key] raises an error.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictLookup">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Looking up values</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#mapping-types-dict</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictGet">
+  <rdf:type rdf:resource="#BasicsConcept"/>
+  <usesOperation rdf:resource="#op_get"/>
+  <requiresPrerequisite rdf:resource="#DictLookup"/>
+  <hasHint rdf:resource="#hint_DictGet_2"/>
+  <hasHint rdf:resource="#hint_DictGet_1"/>
+  <hasResource rdf:resource="#res_DictGet"/>
+  <rdfs:label xml:lang="en">Using get()</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d.get(key) gives the value, or None if the key is missing. d.get(key, default) gives the default instead of None, but only when the key is missing. get() never changes the dictionary.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ages = {'Ana': 20}
+print(ages.get('Zoe'))     # None
+print(ages.get('Zoe', 0))  # 0</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictGet_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Using get() hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">get() is the safe way to look up a key that may be missing.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictGet_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Using get() hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The second value is used only if the key is missing.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictGet">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Using get()</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#dict.get</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictUpdating">
+  <rdf:type rdf:resource="#ModificationConcept"/>
+  <usesOperation rdf:resource="#op_assign"/>
+  <usesOperation rdf:resource="#op_update"/>
+  <requiresPrerequisite rdf:resource="#DictLookup"/>
+  <hasHint rdf:resource="#hint_DictUpdating_2"/>
+  <hasHint rdf:resource="#hint_DictUpdating_1"/>
+  <hasResource rdf:resource="#res_DictUpdating"/>
+  <rdfs:label xml:lang="en">Adding and changing items</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d[key] = value adds a new pair if the key is new, or replaces the value if the key exists. d.update(other) does this for several pairs. Other pairs stay as they are. update() changes the dictionary and returns None.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {'a': 1}
+d['b'] = 2          # add
+d['a'] = 5          # change
+d.update({'c': 3})  # add another</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictUpdating_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Adding and changing items hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is the key new, or is it already there?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictUpdating_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Adding and changing items hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">update() changes the dictionary itself. What does it return?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictUpdating">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Adding and changing items</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#dict.update</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictRemoving">
+  <rdf:type rdf:resource="#ModificationConcept"/>
+  <usesOperation rdf:resource="#op_del"/>
+  <usesOperation rdf:resource="#op_pop"/>
+  <requiresPrerequisite rdf:resource="#DictUpdating"/>
+  <hasHint rdf:resource="#hint_DictRemoving_2"/>
+  <hasHint rdf:resource="#hint_DictRemoving_1"/>
+  <hasResource rdf:resource="#res_DictRemoving"/>
+  <rdfs:label xml:lang="en">Removing items</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">del d[key] removes the whole pair. d.pop(key) removes the pair and returns its value. Both raise KeyError if the key is missing.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {'a': 1, 'b': 2}
+x = d.pop('a')  # x is 1, d is {'b': 2}
+del d['b']      # d is {}</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictRemoving_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Removing items hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">After a removal, both the key and its value are gone.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictRemoving_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Removing items hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pop() gives back the value. What happens if the key is missing?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictRemoving">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Removing items</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#dict.pop</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictMembership">
+  <rdf:type rdf:resource="#TraversalConcept"/>
+  <usesOperation rdf:resource="#op_in"/>
+  <usesOperation rdf:resource="#op_values"/>
+  <requiresPrerequisite rdf:resource="#DictLookup"/>
+  <hasHint rdf:resource="#hint_DictMembership_2"/>
+  <hasHint rdf:resource="#hint_DictMembership_1"/>
+  <hasResource rdf:resource="#res_DictMembership"/>
+  <rdfs:label xml:lang="en">Checking with in</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">key in d is True when the key exists. It looks only at keys. To search the values, use value in d.values().</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {'cat': 'meow'}
+print('cat' in d)            # True
+print('meow' in d)           # False
+print('meow' in d.values())  # True</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictMembership_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Checking with in hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">in looks at one part of each pair only. Which part?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictMembership_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Checking with in hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To look through the values you need .values().</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictMembership">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Checking with in</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#mapping-types-dict</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictLooping">
+  <rdf:type rdf:resource="#TraversalConcept"/>
+  <usesOperation rdf:resource="#op_for"/>
+  <usesOperation rdf:resource="#op_values"/>
+  <usesOperation rdf:resource="#op_items"/>
+  <requiresPrerequisite rdf:resource="#DictLookup"/>
+  <hasHint rdf:resource="#hint_DictLooping_1"/>
+  <hasHint rdf:resource="#hint_DictLooping_2"/>
+  <hasResource rdf:resource="#res_DictLooping"/>
+  <rdfs:label xml:lang="en">Looping</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A for loop over a dictionary gives its keys. Use .values() for values and .items() for pairs. Changing the loop variable does not change the dictionary. Adding or removing keys during the loop raises RuntimeError, but changing the value of an existing key is allowed.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {'a': 1, 'b': 2}
+for key, value in d.items():
+    print(key, value)</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictLooping_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Looping hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does the loop variable hold: a key, a value or a pair?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictLooping_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Looping hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is the loop changing the dictionary itself, or only its own variable?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictLooping">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Looping</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/tutorial/datastructures.html#looping-techniques</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictKeys">
+  <rdf:type rdf:resource="#MemoryModelConcept"/>
+  <usesOperation rdf:resource="#op_assign"/>
+  <usesOperation rdf:resource="#op_lookup"/>
+  <requiresPrerequisite rdf:resource="#DictLookup"/>
+  <hasHint rdf:resource="#hint_DictKeys_1"/>
+  <hasHint rdf:resource="#hint_DictKeys_2"/>
+  <hasResource rdf:resource="#res_DictKeys"/>
+  <rdfs:label xml:lang="en">Valid keys</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Keys must be hashable. Text, numbers and tuples of such values work; lists and dictionaries do not and raise TypeError. The number 1 and the text '1' are different keys.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {1: 'one', 'two': 2, (0, 5): 'point'}
+print(d[(0, 5)])  # point</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictKeys_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Valid keys hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Can this type of object change after it is made? If so, it usually cannot be a key.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictKeys_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Valid keys hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Compare the types: is the key a number or text?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictKeys">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Valid keys</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/glossary.html#term-hashable</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DictCopying">
+  <rdf:type rdf:resource="#MemoryModelConcept"/>
+  <usesOperation rdf:resource="#op_copy"/>
+  <usesOperation rdf:resource="#op_assign"/>
+  <requiresPrerequisite rdf:resource="#DictUpdating"/>
+  <hasHint rdf:resource="#hint_DictCopying_1"/>
+  <hasHint rdf:resource="#hint_DictCopying_2"/>
+  <hasResource rdf:resource="#res_DictCopying"/>
+  <rdfs:label xml:lang="en">Copying dictionaries</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b = a does not copy: both names refer to the same dictionary. a.copy() or dict(a) makes a new outer dictionary, but any dictionaries or lists inside it are still shared.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {'x': 1}
+b = a         # same dictionary
+c = a.copy()  # new dictionary
+b['x'] = 9
+print(a, c)   # {'x': 9} {'x': 1}</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictCopying_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Copying dictionaries hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How many dictionaries exist after the second line?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_DictCopying_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Copying dictionaries hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">copy() makes a new outer dictionary only. What about the objects inside?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_DictCopying">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Copying dictionaries</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/copy.html</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NestedDicts">
+  <rdf:type rdf:resource="#MemoryModelConcept"/>
+  <usesOperation rdf:resource="#op_lookup"/>
+  <usesOperation rdf:resource="#op_assign"/>
+  <requiresPrerequisite rdf:resource="#DictCopying"/>
+  <requiresPrerequisite rdf:resource="#DictLooping"/>
+  <hasHint rdf:resource="#hint_NestedDicts_2"/>
+  <hasHint rdf:resource="#hint_NestedDicts_1"/>
+  <hasResource rdf:resource="#res_NestedDicts"/>
+  <rdfs:label xml:lang="en">Nested dictionaries</rdfs:label>
+  <sequenceOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</sequenceOrder>
+  <explanationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A value can be another dictionary. d['a']['b'] first looks up 'a', then 'b' in the result. len() and in look only at the outer dictionary. An inner dictionary must exist before you can add to it.</explanationText>
+  <exampleCode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {'ana': {'age': 20}}
+print(d['ana']['age'])  # 20
+d['ben'] = {}           # create it first
+d['ben']['age'] = 25</exampleCode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_NestedDicts_1">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Nested dictionaries hint 1</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Work from left to right, one pair of brackets at a time.</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint_NestedDicts_2">
+  <rdf:type rdf:resource="#Hint"/>
+  <rdfs:label xml:lang="en">Nested dictionaries hint 2</rdfs:label>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Which keys belong to the outer dictionary?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#res_NestedDicts">
+  <rdf:type rdf:resource="#LearningResource"/>
+  <rdfs:label xml:lang="en">Python documentation: Nested dictionaries</rdfs:label>
+  <resourceURL rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://docs.python.org/3/library/stdtypes.html#mapping-types-dict</resourceURL>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCreating"/>
+  <hasDistractor rdf:resource="#ex_Creating_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Creating_1_opt2"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pets = {"cat": 3, "dog": 5}
+print(len(pets))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LenCountsBoth"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCreating"/>
+  <hasDistractor rdf:resource="#ex_Creating_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Creating_2_opt2"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2, "a": 9}
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DuplicateKeysKept"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LenCountsBoth"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCreating"/>
+  <hasDistractor rdf:resource="#ex_Creating_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Creating_3_opt2"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"b": 2, "a": 1}
+print(list(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['b', 'a']</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DictSortsItself"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['a', 'b']</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopGivesValues"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[2, 1]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCreating"/>
+  <hasDistractor rdf:resource="#ex_Creating_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Creating_4_opt2"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "a": 2, "b": 3}
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 2, 'b': 3}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#FirstValueWins"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 3}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DuplicateKeysKept"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'a': 2, 'b': 3}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCreating"/>
+  <hasDistractor rdf:resource="#ex_Creating_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Creating_5_opt2"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 5, "a": 9}
+print(d["a"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">9</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#FirstValueWins"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Creating_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DuplicateKeysKept"/>
+  <rdfs:label xml:lang="en">Creating dictionaries #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[1, 9]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLookup"/>
+  <hasDistractor rdf:resource="#ex_Lookup_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Lookup_1_opt2"/>
+  <rdfs:label xml:lang="en">Looking up values #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ages = {"Ana": 20, "Ben": 25}
+print(ages["Ben"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looking up values #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ben</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looking up values #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLookup"/>
+  <hasDistractor rdf:resource="#ex_Lookup_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Lookup_2_opt2"/>
+  <rdfs:label xml:lang="en">Looking up values #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">prices = {"tea": 2, "coffee": 3}
+print(prices["milk"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#MissingKeyReturnsNone"/>
+  <rdfs:label xml:lang="en">Looking up values #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looking up values #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLookup"/>
+  <hasDistractor rdf:resource="#ex_Lookup_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Lookup_3_opt2"/>
+  <rdfs:label xml:lang="en">Looking up values #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">colours = {"sky": "blue", "grass": "green"}
+print(colours[0])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AccessByPosition"/>
+  <rdfs:label xml:lang="en">Looking up values #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sky</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#MissingKeyReturnsNone"/>
+  <rdfs:label xml:lang="en">Looking up values #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLookup"/>
+  <hasDistractor rdf:resource="#ex_Lookup_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Lookup_4_opt2"/>
+  <rdfs:label xml:lang="en">Looking up values #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">capitals = {"France": "Paris", "Japan": "Tokyo"}
+print(capitals["Paris"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SearchesValues"/>
+  <rdfs:label xml:lang="en">Looking up values #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">France</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Lookup_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#MissingKeyReturnsNone"/>
+  <rdfs:label xml:lang="en">Looking up values #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictGet"/>
+  <hasDistractor rdf:resource="#ex_Get_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Get_1_opt2"/>
+  <rdfs:label xml:lang="en">Using get() #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"x": 1}
+print(d.get("y"))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetRaisesError"/>
+  <rdfs:label xml:lang="en">Using get() #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Using get() #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictGet"/>
+  <hasDistractor rdf:resource="#ex_Get_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Get_2_opt2"/>
+  <rdfs:label xml:lang="en">Using get() #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stock = {"pen": 4}
+print(stock.get("pen", 0))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DefaultAlwaysUsed"/>
+  <rdfs:label xml:lang="en">Using get() #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Using get() #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pen</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictGet"/>
+  <hasDistractor rdf:resource="#ex_Get_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Get_3_opt2"/>
+  <rdfs:label xml:lang="en">Using get() #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+d.get("b", 5)
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetAddsKey"/>
+  <rdfs:label xml:lang="en">Using get() #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 5}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetRaisesError"/>
+  <rdfs:label xml:lang="en">Using get() #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictGet"/>
+  <hasDistractor rdf:resource="#ex_Get_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Get_4_opt2"/>
+  <rdfs:label xml:lang="en">Using get() #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">counts = {}
+for letter in "aab":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 2, 'b': 1}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DefaultAlwaysUsed"/>
+  <rdfs:label xml:lang="en">Using get() #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Get_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetRaisesError"/>
+  <rdfs:label xml:lang="en">Using get() #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_1_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+d["b"] = 2
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 2}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#NewKeyIsError"/>
+  <rdfs:label xml:lang="en">Adding and changing items #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#UpdateReplacesAll"/>
+  <rdfs:label xml:lang="en">Adding and changing items #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_2_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+d["a"] = 7
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DuplicateKeysKept"/>
+  <rdfs:label xml:lang="en">Adding and changing items #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LenCountsBoth"/>
+  <rdfs:label xml:lang="en">Adding and changing items #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_3_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+d.update({"b": 2})
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 2}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#UpdateReplacesAll"/>
+  <rdfs:label xml:lang="en">Adding and changing items #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#NewKeyIsError"/>
+  <rdfs:label xml:lang="en">Adding and changing items #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_4_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+d = d.update({"b": 2})
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#MethodReturnsDict"/>
+  <rdfs:label xml:lang="en">Adding and changing items #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#UpdateReplacesAll"/>
+  <rdfs:label xml:lang="en">Adding and changing items #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_5_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+result = d.update({"a": 5})
+print(result)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#MethodReturnsDict"/>
+  <rdfs:label xml:lang="en">Adding and changing items #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 5}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Adding and changing items #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_6">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictUpdating"/>
+  <hasDistractor rdf:resource="#ex_Updating_6_opt1"/>
+  <hasDistractor rdf:resource="#ex_Updating_6_opt2"/>
+  <rdfs:label xml:lang="en">Adding and changing items #6</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {3: "c", 1: "a"}
+d[2] = "b"
+print(list(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[3, 1, 2]</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_6_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DictSortsItself"/>
+  <rdfs:label xml:lang="en">Adding and changing items #6, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[1, 2, 3]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Updating_6_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Adding and changing items #6, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[2, 3, 1]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictRemoving"/>
+  <hasDistractor rdf:resource="#ex_Removing_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Removing_1_opt2"/>
+  <rdfs:label xml:lang="en">Removing items #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+del d["a"]
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'b': 2}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DeleteLeavesNone"/>
+  <rdfs:label xml:lang="en">Removing items #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': None, 'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Removing items #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictRemoving"/>
+  <hasDistractor rdf:resource="#ex_Removing_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Removing_2_opt2"/>
+  <rdfs:label xml:lang="en">Removing items #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+x = d.pop("a")
+print(x)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PopReturnsKey"/>
+  <rdfs:label xml:lang="en">Removing items #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Removing items #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">('a', 1)</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictRemoving"/>
+  <hasDistractor rdf:resource="#ex_Removing_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Removing_3_opt2"/>
+  <rdfs:label xml:lang="en">Removing items #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+del d["z"]
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#RemoveMissingIsSafe"/>
+  <rdfs:label xml:lang="en">Removing items #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Removing items #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictRemoving"/>
+  <hasDistractor rdf:resource="#ex_Removing_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Removing_4_opt2"/>
+  <rdfs:label xml:lang="en">Removing items #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+x = d.pop("b")
+print(x, len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2 1</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#PopReturnsKey"/>
+  <rdfs:label xml:lang="en">Removing items #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">b 1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DeleteLeavesNone"/>
+  <rdfs:label xml:lang="en">Removing items #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2 2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictRemoving"/>
+  <hasDistractor rdf:resource="#ex_Removing_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Removing_5_opt2"/>
+  <rdfs:label xml:lang="en">Removing items #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stock = {"pen": 1}
+stock.pop("ink")
+print(len(stock))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#RemoveMissingIsSafe"/>
+  <rdfs:label xml:lang="en">Removing items #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Removing_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Removing items #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictMembership"/>
+  <hasDistractor rdf:resource="#ex_Membership_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Membership_1_opt2"/>
+  <rdfs:label xml:lang="en">Checking with in #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sounds = {"cat": "meow"}
+print("cat" in sounds)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Checking with in #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Checking with in #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">meow</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictMembership"/>
+  <hasDistractor rdf:resource="#ex_Membership_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Membership_2_opt2"/>
+  <rdfs:label xml:lang="en">Checking with in #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sounds = {"cat": "meow"}
+print("meow" in sounds)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SearchesValues"/>
+  <rdfs:label xml:lang="en">Checking with in #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Checking with in #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictMembership"/>
+  <hasDistractor rdf:resource="#ex_Membership_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Membership_3_opt2"/>
+  <rdfs:label xml:lang="en">Checking with in #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ages = {"Ana": 20}
+print(20 in ages.values(), 20 in ages)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#SearchesValues"/>
+  <rdfs:label xml:lang="en">Checking with in #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Checking with in #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False False</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictMembership"/>
+  <hasDistractor rdf:resource="#ex_Membership_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Membership_4_opt2"/>
+  <rdfs:label xml:lang="en">Checking with in #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+d.get("b")
+print("b" in d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetAddsKey"/>
+  <rdfs:label xml:lang="en">Checking with in #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Membership_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#GetRaisesError"/>
+  <rdfs:label xml:lang="en">Checking with in #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_1_opt2"/>
+  <rdfs:label xml:lang="en">Looping #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+for x in d:
+    print(x)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a
+b</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopGivesValues"/>
+  <rdfs:label xml:lang="en">Looping #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1
+2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopGivesPairs"/>
+  <rdfs:label xml:lang="en">Looping #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">('a', 1)
+('b', 2)</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_2_opt2"/>
+  <rdfs:label xml:lang="en">Looping #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+for v in d.values():
+    v = v * 10
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1, 'b': 2}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopVariableWritesBack"/>
+  <rdfs:label xml:lang="en">Looping #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 10, 'b': 20}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looping #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_3_opt2"/>
+  <rdfs:label xml:lang="en">Looping #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">prices = {"tea": 2, "cake": 4}
+for name, price in prices.items():
+    price = price + 1
+print(prices["tea"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopVariableWritesBack"/>
+  <rdfs:label xml:lang="en">Looping #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looping #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_4_opt2"/>
+  <rdfs:label xml:lang="en">Looping #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">scores = {"Zoe": 5, "Adam": 9}
+print(sorted(scores))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['Adam', 'Zoe']</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopGivesValues"/>
+  <rdfs:label xml:lang="en">Looping #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[5, 9]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#LoopGivesPairs"/>
+  <rdfs:label xml:lang="en">Looping #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[('Adam', 9), ('Zoe', 5)]</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_5_opt2"/>
+  <rdfs:label xml:lang="en">Looping #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1, "b": 2}
+for k in d:
+    if k == "a":
+        del d[k]
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: RuntimeError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#ResizeWhileLooping"/>
+  <rdfs:label xml:lang="en">Looping #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'b': 2}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looping #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_6">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictLooping"/>
+  <hasDistractor rdf:resource="#ex_Looping_6_opt1"/>
+  <hasDistractor rdf:resource="#ex_Looping_6_opt2"/>
+  <rdfs:label xml:lang="en">Looping #6</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": 1}
+for k in d:
+    d[k + "x"] = 0
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: RuntimeError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_6_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#ResizeWhileLooping"/>
+  <rdfs:label xml:lang="en">Looping #6, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Looping_6_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Looping #6, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_1_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {1: "one", 2: "two"}
+print(d[1])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">one</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AccessByPosition"/>
+  <rdfs:label xml:lang="en">Valid keys #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">two</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#OnlyTextKeys"/>
+  <rdfs:label xml:lang="en">Valid keys #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: TypeError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_2_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {1: "a"}
+print("1" in d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#TextEqualsNumber"/>
+  <rdfs:label xml:lang="en">Valid keys #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Valid keys #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_3_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {[1, 2]: "x"}
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: TypeError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AnyTypeAsKey"/>
+  <rdfs:label xml:lang="en">Valid keys #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Valid keys #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_4_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {(1, 2): "x"}
+print(d[(1, 2)])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#OnlyTextKeys"/>
+  <rdfs:label xml:lang="en">Valid keys #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: TypeError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Valid keys #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_5_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {1: "a"}
+d["1"] = "b"
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#TextEqualsNumber"/>
+  <rdfs:label xml:lang="en">Valid keys #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Valid keys #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_6">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictKeys"/>
+  <hasDistractor rdf:resource="#ex_Keys_6_opt1"/>
+  <hasDistractor rdf:resource="#ex_Keys_6_opt2"/>
+  <rdfs:label xml:lang="en">Valid keys #6</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {}
+d[{"a": 1}] = "x"
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: TypeError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_6_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AnyTypeAsKey"/>
+  <rdfs:label xml:lang="en">Valid keys #6, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Keys_6_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Valid keys #6, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCopying"/>
+  <hasDistractor rdf:resource="#ex_Copying_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Copying_1_opt2"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {"x": 1}
+b = a
+b["x"] = 9
+print(a)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'x': 9}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AssignmentCopies"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'x': 1}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#DuplicateKeysKept"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'x': 1, 'x': 9}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCopying"/>
+  <hasDistractor rdf:resource="#ex_Copying_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Copying_2_opt2"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {"x": 1}
+b = a.copy()
+b["x"] = 9
+print(a)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'x': 1}</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'x': 9}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCopying"/>
+  <hasDistractor rdf:resource="#ex_Copying_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Copying_3_opt2"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {"x": 1}
+b = a
+b["y"] = 2
+print(len(a))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#AssignmentCopies"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCopying"/>
+  <hasDistractor rdf:resource="#ex_Copying_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Copying_4_opt2"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {"x": {"n": 1}}
+b = a.copy()
+b["x"]["n"] = 5
+print(a["x"]["n"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CopyIsDeep"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#DictCopying"/>
+  <hasDistractor rdf:resource="#ex_Copying_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Copying_5_opt2"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a = {"tags": ["new"]}
+b = dict(a)
+b["tags"].append("sale")
+print(a["tags"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['new', 'sale']</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#CopyIsDeep"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['new']</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Copying_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Copying dictionaries #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">['sale']</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_1">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_1_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_1_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #1</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"ana": {"age": 20}}
+print(d["ana"]["age"])</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_1_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #1, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'age': 20}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_1_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #1, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_2">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_2_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_2_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #2</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"ana": {"age": 20}}
+print("age" in d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_2_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#OuterSeesInner"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #2, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_2_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #2, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">20</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_3">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_3_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_3_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #3</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"ana": {"age": 20, "city": "York"}}
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_3_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#OuterSeesInner"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #3, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_3_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #3, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_4">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_4_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_4_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #4</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"ana": {}}
+d["ben"]["age"] = 3
+print(len(d))</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_4_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#InnerCreatedAutomatically"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #4, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_4_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #4, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_5">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_5_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_5_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #5</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {"a": {"x": 1}, "b": {"x": 2, "y": 3}}
+print(len(d), "x" in d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2 False</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_5_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#OuterSeesInner"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #5, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2 True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_5_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #5, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5 True</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_6">
+  <rdf:type rdf:resource="#PredictOutputExercise"/>
+  <assesses rdf:resource="#NestedDicts"/>
+  <hasDistractor rdf:resource="#ex_Nested_6_opt1"/>
+  <hasDistractor rdf:resource="#ex_Nested_6_opt2"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #6</rdfs:label>
+  <codeSnippet rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d = {}
+d["ana"]["age"] = 20
+print(d)</codeSnippet>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Error: KeyError</correctAnswer>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDifficulty>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_6_opt1">
+  <rdf:type rdf:resource="#Distractor"/>
+  <indicatesMisconception rdf:resource="#InnerCreatedAutomatically"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #6, wrong answer 1</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'ana': {'age': 20}}</optionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ex_Nested_6_opt2">
+  <rdf:type rdf:resource="#Distractor"/>
+  <rdfs:label xml:lang="en">Nested dictionaries #6, wrong answer 2</rdfs:label>
+  <optionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'ana': 20}</optionText>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#d"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#BasicsConcept"/>
+    <rdf:Description rdf:about="#MemoryModelConcept"/>
+    <rdf:Description rdf:about="#ModificationConcept"/>
+    <rdf:Description rdf:about="#TraversalConcept"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Concept"/>
+    <rdf:Description rdf:about="#Distractor"/>
+    <rdf:Description rdf:about="#Exercise"/>
+    <rdf:Description rdf:about="#Hint"/>
+    <rdf:Description rdf:about="#Learner"/>
+    <rdf:Description rdf:about="#LearningResource"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#Operation"/>
+    <rdf:Description rdf:about="#PythonDataType"/>
+    <rdf:Description rdf:about="#PythonError"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Exercise"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasDistractor"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#indicatesMisconception"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#d"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#probesMisconception"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+          <swrl:argument2 rdf:resource="urn:swrl#m"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>

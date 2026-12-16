@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<p><b>Question {{ number }} of {{ count }}</b></p>
+<h1>{% if correct %}✅ Correct{% else %}❌ Not quite{% endif %}</h1>
+<pre>{{ e.codeSnippet }}</pre>
+<p>Python prints <code>{{ e.correctAnswer }}</code>{% if not correct %}; you chose <code>{{ choice }}</code>{% endif %}.</p>
+{% if misconception %}
+<div class="diagnosis">
+  <h2>Diagnosis: {{ label_of(misconception) }}</h2>
+  <p><b>What you may be thinking:</b> {{ misconception.comment[0] if misconception.comment else "" }}</p>
+  <p><b>What actually happens:</b> {{ misconception.remediationText }}</p>
+  {% if retest %}<p><small>The next question is a new one that tests the same idea.</small></p>{% endif %}
+</div>
+{% endif %}
+{% for f in fixed %}<p class="ok">Misconception fixed: {{ f }}</p>{% endfor %}
+{% if correct %}<p>Mastery of {{ label }}: {{ (before * 100)|round|int }}% → <b>{{ (after * 100)|round|int }}%</b></p>{% endif %}
+<details {% if not correct %}open{% endif %}><summary>Recap: {{ label }}</summary>
+  <p>{{ concept.explanationText }}</p><pre>{{ concept.exampleCode }}</pre></details>
+<p>{% if last %}<a class="btn" href="/results">See my results</a>{% else %}<a class="btn" href="/question">Next question</a>{% endif %}</p>
+{% endblock %}

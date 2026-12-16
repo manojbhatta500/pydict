@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Practice</h1>
+{% if not reasoner_ok %}<p class="warn">The reasoner could not run (is Java installed?), so the tutor is using the asserted facts only.</p>{% endif %}
+{% if unfinished %}<p class="why">You have an unfinished practice ({{ practice.asked|length }} of {{ practice.plan|length }} done). <a href="/question">Continue</a></p>{% endif %}
+<form method="post" action="/start" class="start">
+  <label>How many questions? <input type="number" name="count" min="1" max="{{ all }}" value="10" required></label>
+  <p>Questions go from easy to hard and cover different topics. Try 3 for a quick check, or {{ all }} for every question.</p>
+  <button class="btn">Start practice</button>
+</form>
+<h2>Your progress</h2>
+{% if misconceptions %}<p class="warn">Misconceptions to fix: {{ misconceptions|join(", ") }}</p>{% endif %}
+<table>
+  <tr><th>Topic</th><th>Builds on</th><th>Mastery</th></tr>
+  {% for r in rows %}
+  <tr class="{{ 'done' if r.p >= mastered }}">
+    <td>{{ r.label }}</td>
+    <td>{{ r.prereqs|join(", ") or "–" }}</td>
+    <td><progress max="1" value="{{ r.p }}"></progress> {{ (r.p * 100)|round|int }}%</td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" action="/reset"><button class="link">Clear my progress</button></form>
+{% endblock %}

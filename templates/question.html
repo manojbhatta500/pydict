@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<p><b>Question {{ number }} of {{ count }}</b> <progress max="{{ count }}" value="{{ number - 1 }}"></progress></p>
+<h1>{{ label }}</h1>
+<p class="why"><b>Why this question?</b> {{ reason }}</p>
+<p>What does this code print? <small>(level: {{ level }})</small></p>
+<pre>{{ e.codeSnippet }}</pre>
+<form method="post" action="/answer">
+  <input type="hidden" name="exercise_id" value="{{ e.name }}">
+  {% for text, _ in options %}
+  <label class="option"><input type="radio" name="choice" value="{{ text }}" required> <code>{{ text }}</code></label>
+  {% endfor %}
+  <button class="btn">Check answer</button>
+</form>
+{% for h in hints %}
+<details><summary>Hint {{ loop.index }}</summary><p>{{ h }}</p></details>
+{% endfor %}
+{% if number > 1 %}<p><a href="/results">Finish now and see my results</a></p>{% endif %}
+{% endblock %}
